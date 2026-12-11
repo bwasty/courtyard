@@ -1,0 +1,121 @@
+<!doctype html>
+<!--
+  The public changelog page: CHANGELOG.md without its private Unreleased section, rendered at build time
+  (vite.config.js → src/changelog-md.js). Linked from the landing page's footer. In dev: /changelog.html.
+-->
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>What changed · Perennial</title>
+  <meta name="description" content="What changed on Perennial, newest first.">
+  <link rel="icon" href="data:,">
+  <script>
+    try { const t = localStorage.getItem('perennial-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <style>
+    .changelog { max-width: var(--measure); padding: 2.5rem 0 1rem; }
+    .changelog h1 { margin: 0 0 0.6rem; }
+    .changelog h2 { margin: 3rem 0 0.2rem; font-size: 1.45rem; letter-spacing: 0.02em; text-transform: none; font-variant: normal; color: inherit; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+    .changelog h3 { margin: 1.4rem 0 0.4rem; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); font-weight: 600; }
+    .changelog ul { margin: 0; padding-left: 1.2rem; }
+    .changelog li { margin: 0.35rem 0; }
+    .changelog .version { font-size: 1rem; font-weight: normal; margin-left: 0.6rem; }
+    .back { display: inline-block; margin-top: 2rem; }
+  </style>
+  <link rel="stylesheet" crossorigin href="/perennial/v/2026-12-11-3/assets/landing-DiJNPOcf.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Perennial</a>
+    <article class="changelog">
+      <h1>What changed</h1>
+<p>What changed on the public site, newest first. Releases are dated by when they were published; there are no version numbers.</p>
+<h2 id="2026-12-11-3">2026-12-11 (3) <a class="version" href="/perennial/v/2026-12-11-3/">open this version</a></h2>
+<h3>Improvements</h3>
+<ul>
+  <li>Fountain: deeper, clearer water, with light patterns on the basin floor that follow the sun and the moon.</li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+  <li>Options: if WebGPU doesn't start on your computer (a black screen), the next load goes back to WebGL by itself and says so in the options.</li>
+  <li>WebGPU: no more seconds-long black screen on the first start. The graphics are prepared behind a short "Preparing graphics…" note, and the space appears once it runs smoothly.</li>
+</ul>
+<h2 id="2026-12-11-2">2026-12-11 (2) <a class="version" href="/perennial/v/2026-12-11-2/">open this version</a></h2>
+<h3>New Features</h3>
+<ul>
+  <li>Options: a small gear button at the bottom right. Under Graphics you can try three.js's new WebGPU renderer (experimental: signs and verses don't show there yet).</li>
+  <li>With WebGPU, a fountain can stand in the pool: a stone basin with flowing water, simulated as about 31,000 particles (from the particle-fluids library). Turn it on in the options.</li>
+</ul>
+<h3>Technical</h3>
+<ul>
+  <li>The renderer is now swappable: the custom shaders and the render setup sit behind one seam, so the same space runs on WebGL and WebGPU.</li>
+</ul>
+<h2 id="2026-12-11">2026-12-11 <a class="version" href="/perennial/v/2026-12-11/">open this version</a></h2>
+<h3>New Features</h3>
+<ul>
+  <li>This list of changes is now a page on the site, linked from the landing page's footer.</li>
+  <li>Zendō: the ensō on the scroll is a real one, by Taidō Sōtō (19th century, public domain at the Minneapolis Institute of Art).</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+  <li>Zendō: the ensō scroll is bigger and hangs flush under the beam, so the circle reads from the door.</li>
+  <li>Quest: the controls help no longer appears empty with its text popping in late, and the controller help comes up before you enter VR.</li>
+  <li>Landing page: talking in small groups comes first, shared silence second.</li>
+  <li>README: controls for every platform and a table of URL parameters; the zendō and the temple described.</li>
+  <li>Faster on phones and the Quest: distant grass is drawn thinner, which you can hardly see (about 15 % less frame time in the overview).</li>
+  <li>Faster while you stand still (most of the time here): shadows are redrawn only when something moves or the light changes.</li>
+  <li>Smoother switch between dusk and night (it used to stutter, most of all on the Quest).</li>
+</ul>
+<h3>Technical</h3>
+<ul>
+  <li>The last three releases stay online, each linked from this changelog.</li>
+</ul>
+<h2 id="2026-12-08-2">2026-12-08 (2)</h2>
+<h3>New Features</h3>
+<ul>
+  <li>A hanukkiah during Hanukkah, left of the pool: about 3.3 m of brass, with one more candle each night, lit after dark. It stands from a week before to a week after the eight nights (dates from the Hebrew calendar); <code>?hanukkah=0–8</code> overrides.</li>
+</ul>
+<h2 id="2026-12-08">2026-12-08</h2>
+<p>Everything since the first preview.</p>
+<h3>New Features</h3>
+<ul>
+  <li>New name: <strong>Perennial</strong> (was Courtyard), at bwasty.github.io/perennial. Byline: "Many paths, one quiet place."</li>
+  <li>Landing page at <code>/</code>, the space at <code>/space/</code>; dark mode following the system, with a sun/moon button; a GitHub button.</li>
+  <li>The zendō (east): a Japanese Zen hall and a dry garden you can rake.</li>
+  <li>The Shiva temple (west): gateway tower, liṅga in the sanctum, Naṭarāja (the Cleveland Museum of Art's open-access scan of a Chola bronze).</li>
+  <li>The south gate: a fan of raked gravel and two gateposts.</li>
+  <li>Die Losungen: the day's watchwords on a screen in the Saal, with the Herrnhuter Brüdergemeine's notice.</li>
+  <li>Sound: breeze, pool drops, crickets at night, a singing bowl for each candle (off until you turn it on).</li>
+  <li>Phones and tablets: a thumb stick, icon buttons, tap to walk.</li>
+  <li>Gamepads, including the Steam Deck in Game Mode.</li>
+  <li>The Herrnhut Advent star in the Saal during Advent; a moon at night.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+  <li>Click or tap the ground to walk there.</li>
+  <li>The pool reflects like water (physical Fresnel) and mirrors the courtyard.</li>
+  <li>Baked ambient occlusion on every device.</li>
+  <li>VR on the Quest at a near-locked 90 fps, with 4× MSAA; comfort controls (snap turn, seated lift).</li>
+  <li>Reloads keep your place (<code>?at=</code> in the address bar).</li>
+  <li>The frame-rate counter is hidden by default (<code>F</code> or <code>?fps=1</code> shows it).</li>
+</ul>
+<h3>Bug Fixes</h3>
+<ul>
+  <li>No dark blotches under the pool's rim.</li>
+  <li>Z-fighting at the temple door and the zendō's veranda.</li>
+  <li>The candle button no longer flashes while the page loads.</li>
+</ul>
+<h2 id="2026-12-07">2026-12-07</h2>
+<h3>New Features</h3>
+<ul>
+  <li>First public preview: the courtyard (cloister, garden, almond tree, reflecting pool with candles), dusk ⇄ night, and the Saal after the Moravian Kirchensaal in Herrnhut. Desktop and VR.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <p><a href="./">Perennial</a> · <a href="https://github.com/bwasty/perennial">github.com/bwasty/perennial</a> · No cookies, no tracking.</p>
+  </footer>
+</body>
+</html>

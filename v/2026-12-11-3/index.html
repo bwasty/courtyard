@@ -1,0 +1,213 @@
+<!doctype html>
+<!--
+  The landing page (specs/2026-12-08-landing-page.md): static, works without JavaScript.
+  In the public build it's at / and the space at /space/ (tools/publish.sh). In dev: /landing.html.
+  COPY IS A DRAFT (agent-written, 2026-12-08; "Under the hood" added the same day): Benjamin rewrites or approves it before publishing.
+  Pictures: pages/media/ from `node tools/capture.mjs`.
+-->
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Perennial · many paths, one quiet place</title>
+  <meta name="description" content="Many paths, one quiet place: somewhere to meet and talk, or sit in silence together, in the browser and in VR. A prototype: a cloister, a pool, the Saal after Herrnhut, a zendō and a Shiva temple.">
+  <link rel="icon" href="data:,">
+  <script>
+    // old links (bwasty.github.io/<repo>/?view=saal) went straight into the space: send them on
+    if (/[?&](view|at|night|date|lite|star|tier)=/.test(location.search)) location.replace('space/' + location.search);
+  </script>
+  <script>
+    // the theme button's choice (light/dark), set before first paint; none = follow the system
+    try { const t = localStorage.getItem('perennial-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" crossorigin href="/perennial/v/2026-12-11-3/assets/landing-DiJNPOcf.css">
+</head>
+<body>
+  <header class="hero">
+    <picture>
+      <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/pool-dusk-960-CY2mt5aH.webp 960w, /perennial/v/2026-12-11-3/assets/pool-dusk-1920-Dn8oVLQA.webp 1920w" sizes="100vw">
+      <img src="/perennial/v/2026-12-11-3/assets/pool-dusk-960-Ds5DFzpA.jpg" width="1920" height="1080" fetchpriority="high"
+        alt="A round pool ringed by small candles in a cloister courtyard at dusk, an almond tree in blossom behind it.">
+    </picture>
+    <div class="hero-text">
+      <h1>Perennial</h1>
+      <p>Many paths, one quiet place.</p>
+      <a class="enter" href="space/">Enter</a>
+    </div>
+    <nav class="corner" aria-label="Page">
+      <button class="icon theme" type="button" hidden>
+        <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <a class="icon" href="https://github.com/bwasty/perennial" aria-label="Perennial on GitHub">
+        <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="disclaimer">Sorry that the text on this page is written entirely by AI: I’m not good at copywriting and prefer to focus on the code.</p>
+    <section>
+      <h2>What it is</h2>
+      <p>Perennial is a small place you can walk through: a cloister around a garden, a pool and an almond tree.
+        Paths lead out to houses that each belong to one tradition: the Saal, after the meeting hall of the Moravian
+        Church in Herrnhut, one of the traditions that shaped me; a Zen meditation hall with a dry garden you can rake;
+        and a small Shiva temple.</p>
+      <p>The middle belongs to no tradition. It is a place to meet: to stand around and talk in small groups, or to
+        sit in silence together. The houses around it should be faithful to the real
+        thing, built with people who practise there, not a blend of everything.</p>
+      <p>It is meant to be worth visiting alone: light a candle at the pool, sit in the Saal, stay while dusk turns to
+        night. Later it should be a place to meet others: small groups talking, voices that fade as you walk away,
+        and times of shared silence. For now it is a prototype: three houses to enter,
+        and no other visitors yet.</p>
+    </section>
+
+    <section class="pictures" aria-label="Pictures">
+      <figure>
+        <a href="/perennial/media/saal-day.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/saal-day-960-BwqUmJ_C.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/saal-day-960-BW_I72cr.jpg" width="960" height="540" loading="lazy"
+            alt="Inside the Saal by day: white benches facing a table with a green cloth, tall arched windows.">
+        </picture></a>
+        <figcaption><span>The Saal by day.</span> <a class="jump" href="space/?at=0,-53,0">jump there</a></figcaption>
+      </figure>
+      <figure>
+        <a href="/perennial/media/pool-night.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/pool-night-960-_dGkU7m8.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/pool-night-960-EbprfRCA.jpg" width="960" height="540" loading="lazy"
+            alt="The pool at night, ringed by candles, with fireflies and the tree reflected in the water.">
+        </picture></a>
+        <figcaption><span>The pool at night.</span> <a class="jump" href="space/?at=-4,4.8,-0.73&amp;night=1">jump there</a></figcaption>
+      </figure>
+      <figure>
+        <a href="/perennial/media/zendo-day.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/zendo-day-960-DUsTa1vV.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/zendo-day-960-z-rEp_FK.jpg" width="960" height="540" loading="lazy"
+            alt="A Japanese meditation hall with a tiled hip-and-gable roof, dark timber and paper screens, a cypress beside it.">
+        </picture></a>
+        <figcaption><span>The zendō.</span> <a class="jump" href="space/?at=43.5,15,-0.889">jump there</a></figcaption>
+      </figure>
+      <figure>
+        <a href="/perennial/media/zen-garden.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/zen-garden-960-CrLaUqJ8.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/zen-garden-960-D4C0aU1N.jpg" width="960" height="540" loading="lazy"
+            alt="A Zen dry garden: three dark stones in raked white gravel, a low wall behind, the hall’s wooden veranda on the right.">
+        </picture></a>
+        <figcaption><span>The zendō’s dry garden.</span> <a class="jump" href="space/?at=68.6,6.6,2.21">jump there</a></figcaption>
+      </figure>
+      <figure>
+        <a href="/perennial/media/temple.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/temple-960-TBWvjPFE.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/temple-960-DWTK7rBh.jpg" width="960" height="540" loading="lazy"
+            alt="A sandstone temple tower with stepped storeys at the end of an avenue of cypresses, under a blue sky.">
+        </picture></a>
+        <figcaption><span>The temple’s gateway tower.</span> <a class="jump" href="space/?at=-40,0.6,1.571">jump there</a></figcaption>
+      </figure>
+      <figure>
+        <a href="/perennial/media/star-night.jpg"><picture>
+          <source type="image/webp" srcset="/perennial/v/2026-12-11-3/assets/star-night-960-BxGWEGa6.webp">
+          <img src="/perennial/v/2026-12-11-3/assets/star-night-960-BmeG590x.jpg" width="960" height="540" loading="lazy"
+            alt="A red and white Advent star with many points, lit from inside, hanging under the Saal’s ceiling at night.">
+        </picture></a>
+        <figcaption><span>In Advent, the star hangs in the Saal.</span> <a class="jump" href="space/?at=0,-55,0,-0.25&amp;night=1">jump there</a></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How to visit</h2>
+      <dl class="devices">
+        <dt>Computer</dt><dd>W A S D to walk, drag to look around. T turns dusk to night, C lights a candle at the pool, M switches the sound.</dd>
+        <dt>Phone</dt><dd>Hold it sideways. The stick bottom left walks, the rest of the screen looks around.</dd>
+        <dt>Quest</dt><dd>Open this page in the Quest Browser, enter, then press Enter VR.</dd>
+        <dt>Steam Deck</dt><dd>Open it in a browser in Game Mode; the gamepad walks and looks.</dd>
+      </dl>
+      <p>Sound starts off: turn it on with M or the speaker button, if you can.</p>
+    </section>
+
+    <section>
+      <h2>How it’s made</h2>
+      <p>Almost everything you see is made in code with three.js: no photos or painted textures, and one 3D model.
+        Walls, roofs, the tree, grass, gravel and water are generated when the page loads; the download is about 2 MB.
+        The courtyard and the Saal run at 90 frames per second in a Quest 3S and on a Steam Deck, and at about 50 on a
+        mid-range phone (the newer houses aren’t measured there yet).</p>
+      <p>I’d call it vibe-engineered: halfway between letting an AI write whatever it likes and careful agentic
+        engineering. About half of it is ideas I have carried for more than a decade. The other half is accepting what
+        the AI coding agents made of them.</p>
+    </section>
+    <section class="tech">
+      <h2>Under the hood</h2>
+      <p>For people who write graphics code: the choices that matter here.</p>
+      <dl>
+        <dt>Light</dt>
+        <dd>A physical sky that also lights the scene (image-based lighting, regenerated as dusk turns to night). The moon
+          is the night’s key light, from the same direction as its shadows. Glow comes only from emissive surfaces
+          brighter than white, with the bloom threshold above 1 by day, and the look doesn’t depend on post-processing,
+          which VR doesn’t get.</dd>
+        <dt>Shadow and occlusion</dt>
+        <dd>Ambient occlusion is baked on the GPU in the browser (192 directions, about 4 seconds on a laptop) into an atlas that
+          ships with the page. A signature of the geometry switches it off when the bake goes stale. Indoors the sun’s
+          shadow map tightens around the hall, so the window bars draw crisp patches on the floor.</dd>
+        <dt>Water</dt>
+        <dd>Fresnel from water’s refractive index (F₀ ≈ 0.02): looking straight down you see the dark basin, at a grazing
+          angle a mirror, with pure water’s absorption along the refracted ray. Reflections come from a box-projected
+          cube map captured over the pool, one face a frame, only when the light changes; the candles’ reflections are
+          computed in the shader. At night F₀ is raised on purpose, so the candles still mirror.</dd>
+        <dt>Draw calls</dt>
+        <dd>In VR the Quest is limited by draw calls, each issued once per eye. Static meshes are merged per material,
+          160,000 grass blades and 32 meditation cushions are instanced, and only the interior you’re near is shown.
+          Every view’s draw count is checked against a budget.</dd>
+        <dt>No stalls</dt>
+        <dd>Every interior borrows the same three lights, switched on all at once, so lit shaders exist in two variants
+          only. They’re compiled while loading by drawing with them once; without that, the Steam Deck stalled for a second
+          the first time you stepped indoors.</dd>
+        <dt>Sharpness</dt>
+        <dd>Blur is worse than fewer effects: the pixel ratio never goes below 1, and when frames run late, effects are
+          dropped first.</dd>
+        <dt>Gravel</dt>
+        <dd>The raking is a height field in a canvas, used as colour and as bump map; the rake writes the same groove
+          profile into it as you drag.</dd>
+        <dt>The one model</dt>
+        <dd>Naṭarāja is the Cleveland Museum of Art’s open-access scan of a Chola bronze, reduced from 99,000 to 25,000
+          triangles (450 KB) and loaded when you first enter the temple.</dd>
+        <dt>The one picture</dt>
+        <dd>The ensō in the zendō is a real one: Taidō Sōtō, 19th century, ink on paper, from the Minneapolis Institute
+          of Art’s public-domain collection. Only the circle is used, on a generated scroll.</dd>
+        <dt>Checked</dt>
+        <dd>Every change renders 32 fixed views, by day and at night, on a real GPU and compares them pixel by pixel,
+          with draw budgets and frame times (7–14 ms at 1280 × 720 on an M1). A benchmark tour runs in the headset,
+          and unit tests cover the logic.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/bwasty/perennial">github.com/bwasty/perennial</a> · Updated <time datetime="2026-12-11">11 December 2026</time> (<a href="changelog.html">what changed</a>) · No cookies, no tracking.</p>
+  </footer>
+
+  <script>
+    // theme button: shows the mode it switches to; the choice is remembered
+    {
+      const b = document.querySelector('.theme'), root = document.documentElement;
+      const dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+      const label = () => { b.classList.toggle('is-dark', dark()); b.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); };
+      b.addEventListener('click', () => {
+        root.dataset.theme = dark() ? 'light' : 'dark';
+        try { localStorage.setItem('perennial-theme', root.dataset.theme); } catch {}
+        label();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+      label(); b.hidden = false;
+    }
+    // once the page is idle, fetch the space's scripts so Enter feels instant (no effect without JS)
+    addEventListener('load', () => (window.requestIdleCallback || setTimeout)(async () => {
+      try {
+        const html = await (await fetch('space/')).text();
+        for (const [, src] of html.matchAll(/<(?:script[^>]+src|link[^>]+rel="modulepreload"[^>]+href)="([^"]+)"/g)) {
+          const l = document.createElement('link'); l.rel = 'prefetch'; l.href = new URL(src, location.href); document.head.append(l);
+        }
+      } catch {}
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+ "signature": "10466b72",
+ "texelsPerUnit": 9.531249639942565,
+ "when": "2026-12-08T23:15:57.612Z",
+ "bake": {
+  "atlasRes": 2048,
+  "ground": {
+   "res": 2048,
+   "half": 100
+  },
+  "depthRes": 4096,
+  "layers": 6,
+  "dirs": 192,
+  "normalOffset": 0.06,
+  "bias": 0.05,
+  "range": 6,
+  "perFrame": 4
+ },
+ "files": {
+  "atlas": "ao-atlas.png",
+  "floors": "ao-floors.png",
+  "terrain": "ao-terrain.png"
+ }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Perennial · prototype</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0a08; }
+    canvas { display: block; touch-action: none; }
+    #ui { position: fixed; inset: 0; pointer-events: none; color: #f3eadb;
+      font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif; transition: opacity 1.2s; }
+    #title { position: absolute; top: 28px; left: 34px; letter-spacing: 0.32em; text-transform: uppercase;
+      font-size: 13px; opacity: 0.82; text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
+    #title b { display: block; font-weight: 400; font-size: 30px; letter-spacing: 0.18em; margin-bottom: 6px; }
+    #help { position: absolute; bottom: 26px; left: 34px; font-size: 14px; letter-spacing: 0.06em; opacity: 0.75;
+      line-height: 1.7; text-shadow: 0 1px 10px rgba(0,0,0,0.6); font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 300; }
+    #help { transition: opacity 0.6s; }
+    #info { position: absolute; z-index: 6; left: 34px; bottom: 22px; width: 30px; height: 30px; padding: 0; pointer-events: auto; cursor: pointer;
+      background: rgba(12,10,8,0.35); border: 1px solid rgba(243,234,219,0.35); border-radius: 50%; color: #f3eadb;
+      font: italic 17px/28px Georgia, serif; opacity: 0.55; transition: opacity 0.4s; -webkit-tap-highlight-color: transparent; }
+    #info:hover, #info:focus-visible { opacity: 1; }
+    #help:not(.hidden) ~ #info, #ui.hidden #info { opacity: 0; pointer-events: none; }   /* only while the help is away */
+    body.touch #info { bottom: auto; top: 96px; width: 40px; height: 40px; line-height: 38px; }   /* the stick rests at bottom left */
+    body.has-vr #help { max-width: calc(50% - 110px); }   /* three's Enter VR button sits bottom centre */
+    #help kbd { font-family: inherit; border: 1px solid rgba(243,234,219,0.35); border-radius: 4px; padding: 0 6px; font-size: 12px; }
+    #place { position: absolute; top: 34px; right: 38px; font-size: 18px; letter-spacing: 0.25em; text-transform: uppercase;
+      opacity: 0; transition: opacity 1.5s; text-align: right; text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
+    #place small { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: none; opacity: 0.8; margin-top: 4px; font-style: italic; }
+    #fade { position: fixed; inset: 0; background: #0c0a08; pointer-events: none; transition: opacity 2.5s; }
+    .hidden { opacity: 0 !important; }
+    #fps { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: none;
+      font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgba(243,234,219,0.85);
+      background: rgba(12,10,8,0.45); padding: 3px 8px; border-radius: 4px; white-space: pre; letter-spacing: 0.02em; }
+    /* fullscreen: interface chrome, not content (the in-world text rule is for content) */
+    #fs { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 38px; height: 38px; padding: 0; cursor: pointer;
+      background: rgba(12,10,8,0.35); border: 1px solid rgba(243,234,219,0.35); border-radius: 6px; color: #f3eadb;
+      opacity: 0.55; transition: opacity 0.4s; }
+    #fs:hover, #fs:focus-visible { opacity: 1; }
+    #fs svg { width: 20px; height: 20px; display: block; margin: auto; }
+    #snd { position: fixed; right: 64px; bottom: 18px; z-index: 6; width: 38px; height: 38px; padding: 0; cursor: pointer;
+      background: rgba(12,10,8,0.35); border: 1px solid rgba(243,234,219,0.35); border-radius: 6px; color: #f3eadb;
+      opacity: 0.55; transition: opacity 0.4s; -webkit-tap-highlight-color: transparent; }
+    #snd:hover, #snd:focus-visible { opacity: 1; }
+    #snd svg { width: 20px; height: 20px; display: block; margin: auto; }
+    #snd .x, #snd.muted .waves { display: none; }
+    #snd.muted .x { display: inline; }
+    body.touch #snd { width: 52px; height: 52px; right: 78px; bottom: 14px; border-radius: 50%; opacity: 0.75; }
+    body.xr #snd { display: none; }
+    /* touch chrome (touch.js): the thumb stick, icon buttons, the portrait hint. Controls, not content. */
+    #stick, #touchbar, #rotate { display: none; }
+    body.touch #stick, #touchbar { display: block; }
+    /* desktop: only the dusk ⇄ night button, styled like #fs and #snd, left of them */
+    body:not(.touch) #touchbar { right: 110px; bottom: 18px; }
+    body:not(.touch) #touchbar button { width: 38px; height: 38px; margin: 0; border-radius: 6px; border-color: rgba(243,234,219,0.35); opacity: 0.55; transition: opacity 0.4s; }
+    body:not(.touch) #touchbar button:hover, body:not(.touch) #touchbar button:focus-visible { opacity: 1; }
+    body:not(.touch) #touchbar svg { width: 22px; height: 22px; }
+    body.xr #stick, body.xr #touchbar, body.xr #rotate { display: none !important; }
+    #stick { position: fixed; left: 92px; bottom: 34px; top: auto; width: 112px; height: 112px; margin: -56px 0 0 -56px; z-index: 4;
+      pointer-events: none; border-radius: 50%; border: 1.5px solid rgba(243,234,219,0.45); background: rgba(12,10,8,0.12);
+      opacity: 0.45; transition: opacity 0.4s, border-color 0.3s; }
+    #stick:not(.active) { margin: 0 0 0 -56px; }
+    #stick.active { opacity: 0.85; transition: opacity 0.1s; }
+    #stick.run { border-color: rgba(255,214,150,0.9); }
+    #stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+      background: rgba(243,234,219,0.5); box-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+    #touchbar { position: fixed; right: 14px; bottom: 70px; z-index: 6; }
+    #touchbar:not(.ready) { visibility: hidden; }   /* until touch.js has set it up for this device (no flash while loading) */
+    #touchbar button { display: block; width: 52px; height: 52px; margin-top: 12px; padding: 0; border-radius: 50%; cursor: pointer;
+      background: rgba(12,10,8,0.35); border: 1px solid rgba(243,234,219,0.4); color: #f3eadb; opacity: 0.75;
+      transition: opacity 0.5s, transform 0.5s; -webkit-tap-highlight-color: transparent; }
+    #touchbar button:active { opacity: 1; transform: scale(0.94); }
+    #touchbar button.off { opacity: 0; pointer-events: none; transform: scale(0.8); }
+    #touchbar svg { width: 26px; height: 26px; display: block; margin: auto; }
+    /* the icon shows what a tap does: the moon at dusk, the setting sun at night */
+    #t-night .sun, #t-night.is-night .moon { display: none; }
+    #t-night.is-night .sun { display: inline; }
+    @media (orientation: portrait) { #place { top: 150px; } }   /* below the title, which wraps on a narrow screen */
+    body.touch #help { bottom: auto; top: 96px; font-size: 12px; }   /* the stick rests at bottom left */
+    body.touch #fs { width: 52px; height: 52px; right: 14px; bottom: 14px; border-radius: 50%; opacity: 0.75; }
+    #rotate { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 7; padding: 16px 20px; border-radius: 12px;
+      background: rgba(12,10,8,0.6); color: #f3eadb; text-align: center; font: 300 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0.04em; transition: opacity 0.6s; opacity: 0; pointer-events: none; }
+    body.touch #rotate { display: block; }
+    #rotate.show:not(.dismissed) { opacity: 1; pointer-events: auto; }
+    #rotate svg { width: 40px; height: 40px; display: block; margin: 0 auto 8px; }
+    /* options menu (options.js): a quiet round gear left of the dusk/sound/fullscreen row, and its panel */
+    #opt { position: fixed; right: 158px; bottom: 21px; z-index: 6; width: 32px; height: 32px; padding: 0; cursor: pointer;
+      background: rgba(12,10,8,0.35); border: 1px solid rgba(243,234,219,0.3); border-radius: 50%; color: #f3eadb;
+      opacity: 0.4; transition: opacity 0.4s; -webkit-tap-highlight-color: transparent; }
+    #opt:hover, #opt:focus-visible, #opt[aria-expanded=true] { opacity: 1; }
+    #opt svg { width: 18px; height: 18px; display: block; margin: auto; }
+    body.touch #opt { right: 142px; bottom: 20px; width: 40px; height: 40px; opacity: 0.6; }
+    body.touch #opt svg { width: 22px; height: 22px; }
+    body.xr #opt, body.xr #opts { display: none !important; }
+    #opts { position: fixed; right: 18px; bottom: 66px; z-index: 7; width: 250px; padding: 14px 16px 12px; border-radius: 10px;
+      background: rgba(12,10,8,0.78); border: 1px solid rgba(243,234,219,0.25); color: #f3eadb;
+      font: 300 13px/1.5 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.03em; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+    body.touch #opts { bottom: 74px; }
+    #opts h3 { margin: 0 0 6px; font: 400 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; }
+    #opts label { display: block; padding: 3px 0; cursor: pointer; }
+    #opts label.dim { opacity: 0.4; cursor: default; }
+    #opts input { accent-color: #e9c98f; margin: 0 7px 0 0; vertical-align: -2px; }
+    #opts small { display: block; margin: 2px 0 0 22px; opacity: 0.6; font-size: 11.5px; line-height: 1.4; }
+    #opts hr { border: 0; border-top: 1px solid rgba(243,234,219,0.15); margin: 10px 0; }
+    #opts [hidden] { display: none; }
+    #opts .reload { margin-top: 8px; opacity: 0.7; font-style: italic; }
+  </style>
+  <script type="module" crossorigin src="/perennial/v/2026-12-11-2/assets/space-CZL79kUR.js"></script>
+  <link rel="modulepreload" crossorigin href="/perennial/v/2026-12-11-2/assets/three.core-CDyKP9g_.js">
+  <link rel="modulepreload" crossorigin href="/perennial/v/2026-12-11-2/assets/three.module-DZsln55K.js">
+  <link rel="modulepreload" crossorigin href="/perennial/v/2026-12-11-2/assets/BufferGeometryUtils-6AhCqdgF.js">
+  <link rel="modulepreload" crossorigin href="/perennial/v/2026-12-11-2/assets/tonecurve-BT4VwEdA.js">
+</head>
+<body>
+  <div id="ui">
+    <div id="title"><b>Perennial</b>a sacred meeting space · prototype</div>
+    <div id="place"></div>
+    <div id="help">
+      <kbd>W A S D</kbd> walk &nbsp; <kbd>drag</kbd> look &nbsp; <kbd>click</kbd> go there &nbsp; <kbd>wheel</kbd> zoom &nbsp; <kbd>Shift</kbd> faster<br/>
+      <kbd>T</kbd> dusk ⇄ night &nbsp; <kbd>C</kbd> light a candle &nbsp; <kbd>H</kbd> hide text &nbsp; <kbd>F</kbd> fps &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>Enter</kbd> fullscreen
+    </div>
+    <button id="info" title="Show controls" aria-label="Show controls">i</button>
+  </div>
+  <div id="fps"></div>
+  <button id="fs" title="Fullscreen (Enter)" aria-label="Fullscreen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+  <button id="snd" title="Sound (M)" aria-label="Sound on or off"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3z"/><g class="waves"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.2 5.3a6.6 6.6 0 0 1 0 9.4"/></g><g class="x"><path d="M13 8l4 4M17 8l-4 4"/></g></svg></button>
+  <button id="opt" title="Options" aria-label="Options" aria-expanded="false" aria-controls="opts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <form id="opts" hidden>
+    <h3>Graphics</h3>
+    <label><input type="radio" name="renderer" value="webgl" />WebGL</label>
+    <label><input type="radio" name="renderer" value="webgpu" />WebGPU <i>(experimental)</i>
+      <small>Signs and verses are not shown yet. In VR it runs slower.</small>
+      <small class="no-gpu" hidden>Not available in this browser.</small></label>
+    <hr />
+    <label><input type="checkbox" name="fountain" />Fountain in the pool
+      <small>Flowing water. Needs WebGPU.</small></label>
+    <div class="reload" hidden>Reloading…</div>
+  </form>
+  <div id="stick"><i></i></div>
+  <div id="touchbar">
+    <button id="t-candle" class="off" title="Light a candle" aria-label="Light a candle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.8 2.2 2.6 3.8 2.6 5.2a2.6 2.6 0 0 1-5.2 0C9.4 6.8 10.2 5.2 12 3z"/><path d="M9.5 13h5v8h-5z"/><path d="M12 11v2"/></svg></button>
+    <button id="t-night" title="Dusk ⇄ night" aria-label="Dusk or night"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="moon"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></g><g class="sun"><circle cx="12" cy="14" r="4"/><path d="M3 18h18M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2"/></g></svg></button>
+  </div>
+  <div id="rotate"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="6" width="14" height="24" rx="2.5"/><path d="M8 30a14 14 0 0 0 22 4"/><path d="M27 34l3 0 0-3"/></svg>Turn your phone sideways<br/>for a wider view</div>
+  <div id="fade"></div>
+</body>
+</html>
